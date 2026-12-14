@@ -29,7 +29,7 @@ cp .env.example .env
 # jalankan container (otomatis bikin DB + seed data dari sql/init.sql)
 docker compose up -d
 
-# akses
+# akses (sesuai WEB_PORT/PMA_PORT di .env)
 # App:       http://localhost:8080
 # phpMyAdmin: http://localhost:8081
 ```
@@ -44,10 +44,26 @@ Copy `.env.example` ke `.env` lalu isi nilai sesuai lingkungan:
 | `MYSQL_USER` / `database.default.username` | `ci4user` | User MySQL |
 | `MYSQL_PASSWORD` / `database.default.password` | `ci4pass` | Password MySQL |
 | `MYSQL_ROOT_PASSWORD` | `rootpass` | Root password MySQL |
+| `WEB_PORT` | `8080` | Port host untuk aplikasi (container tetap port 80) |
+| `PMA_PORT` | `8081` | Port host untuk phpMyAdmin |
+| `DB_PORT` | `3306` | Port host untuk MySQL |
 
 Variabel `MYSQL_*` dipakai oleh container MySQL.  
 `database.default.*` dipakai oleh aplikasi.  
 Keduanya harus **sama** nilainya.
+
+## Produksi di balik Cloudflare Tunnel
+
+Redirect absolut (`redirect()->to()`, `base_url()`) memakai `app.baseURL`, bukan header Host. Set domain publik di `.env` server:
+
+```dotenv
+CI_ENVIRONMENT = production
+app.baseURL = 'https://ujian.example.com/'
+```
+
+Jika memakai `docker-compose.yml` bawaan, ubah juga `CI_ENVIRONMENT=development` menjadi `production` di bagian `environment:` (variabel container menang atas `.env`). Restart `docker compose restart app`. Tanpa `app.baseURL`, aplikasi tetap memakai default `http://localhost:8080/`.
+
+Cloudflare Tunnel diarahkan ke `http://localhost:${WEB_PORT}` (default `8080`), bukan port 80 host.
 
 ## Struktur
 
