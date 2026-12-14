@@ -9,7 +9,7 @@ class Dosen extends BaseController
 {
     public function index()
     {
-        $data['title']       = 'Dosen';
+        $data['title']       = jenjang('guru');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'dosen';
@@ -24,7 +24,7 @@ class Dosen extends BaseController
 
     public function create()
     {
-        $data['title']       = 'Tambah Dosen';
+        $data['title']       = 'Tambah ' . jenjang('guru');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'dosen';
@@ -88,7 +88,7 @@ class Dosen extends BaseController
 
     public function import()
     {
-        $data['title']       = 'Import Dosen';
+        $data['title']       = 'Import ' . jenjang('guru');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'dosen';
@@ -200,7 +200,7 @@ class Dosen extends BaseController
     public function update($id)
     {
         $model = model('App\Models\DosenModel');
-        $data['title']       = 'Edit Dosen';
+        $data['title']       = 'Edit ' . jenjang('guru');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'dosen';

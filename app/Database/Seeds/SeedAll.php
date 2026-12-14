@@ -120,6 +120,10 @@ class SeedAll extends Seeder
         // Password seed masih default, wajib diganti saat login pertama
         $this->db->table('users')->update(null, ['must_change_password' => 1]);
 
+        if ($this->db->tableExists('app_settings')) {
+            $this->db->table('app_settings')->replace(['key' => 'jenjang', 'value' => 'Kuliah']);
+        }
+
         // ---- users_groups ----
         $this->db->table('users_groups')->truncate();
         $this->db->table('users_groups')->insertBatch([

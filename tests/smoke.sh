@@ -19,8 +19,8 @@ cleanup() {
 DELETE FROM h_ujian WHERE ujian_id IN (SELECT id_ujian FROM m_ujian WHERE nama_ujian = 'Smoke ujian');
 DELETE FROM tb_soal WHERE soal LIKE 'Smoke soal%' OR soal LIKE 'Ibu kota Indonesia%';
 DELETE FROM m_ujian WHERE nama_ujian = 'Smoke ujian';
-DELETE FROM users_groups WHERE user_id IN (SELECT id FROM users WHERE username IN ('99990001','99990002','99991001','99991003'));
-DELETE FROM users WHERE username IN ('99990001','99990002','99991001','99991003');
+DELETE FROM users_groups WHERE user_id IN (SELECT id FROM users WHERE username IN ('99990001','99990002','99990003','99990004','99991001','99991003'));
+DELETE FROM users WHERE username IN ('99990001','99990002','99990003','99990004','99991001','99991003');
 DELETE FROM kelas_dosen WHERE kelas_id IN (SELECT id_kelas FROM kelas WHERE nama_kelas = 'Smoke Kelas');
 DELETE FROM jurusan_matkul WHERE jurusan_id IN (SELECT id_jurusan FROM jurusan WHERE nama_jurusan = 'Smoke Jurusan');
 DELETE FROM mahasiswa WHERE nim IN ('99990002','99991001');
@@ -28,6 +28,7 @@ DELETE FROM dosen WHERE nip IN ('99990001','99991003');
 DELETE FROM kelas WHERE nama_kelas = 'Smoke Kelas';
 DELETE FROM matkul WHERE nama_matkul = 'Smoke Matkul';
 DELETE FROM jurusan WHERE nama_jurusan = 'Smoke Jurusan';
+UPDATE app_settings SET value = 'SMP';
 SQL
     rm -rf "$JARS"
 }
@@ -248,6 +249,24 @@ get "users deactivate mhs" "$ADM" "/users/deactivate/$MHSUID" 302
 check "login akun disabled" "$BASE/login" "$(login "$JARS/x1" 99990002 SmokePass123)"
 get "users activate mhs" "$ADM" "/users/activate/$MHSUID" 302
 check "login akun aktif" "$BASE/dashboard" "$(login "$JARS/x2" 99990002 SmokePass123)"
+post "users update tanpa last_name" "$ADM" "/users/update" 303 \
+    -d "id=$MHSUID&first_name=Smoke&last_name=&email=smoke.mhs@example.com&phone=&password="
+check "last_name kosong tersimpan" "" "$(q <<< "SELECT last_name FROM users WHERE id=$MHSUID")"
+
+echo "== Tambah admin =="
+get "users form tambah admin" "$ADM" "/users/create" 200
+post "users tambah admin" "$ADM" "/users/store" 303 \
+    -d "first_name=Smoke&last_name=Admin&username=99990003&email=smoke.admin@example.com&phone=&password=SmokePass123"
+check "grup admin baru" "admin" "$(q <<< 'SELECT g.name FROM users u JOIN users_groups ug ON ug.user_id=u.id JOIN `groups` g ON g.id=ug.group_id WHERE u.username="99990003"')"
+check "flag password admin baru" "1" "$(q <<< "SELECT must_change_password FROM users WHERE username='99990003'")"
+check "login admin baru" "$BASE/dashboard" "$(login "$JARS/x4" 99990003 SmokePass123)"
+post "users tambah admin duplikat" "$ADM" "/users/store" 303 \
+    -d "first_name=Smoke&last_name=Admin&username=99990003&email=smoke.admin2@example.com&phone=&password=SmokePass123"
+check "user duplikat tidak dibuat" "1" "$(q <<< "SELECT COUNT(*) FROM users WHERE username='99990003'")"
+get "dosen buka form admin (denied)" "$DOS" "/users/create" 302
+post "dosen tambah admin (denied)" "$DOS" "/users/store" 303 \
+    -d "first_name=Evil&username=99990004&email=evil@example.com&password=EvilPass123"
+check "admin tidak dibuat oleh dosen" "0" "$(q <<< "SELECT COUNT(*) FROM users WHERE username='99990004'")"
 
 post "settings ganti password" "$ADM" "/settings/update_password" 303 \
     -d "old_password=password&new_password=SmokePass123&confirm_password=SmokePass123"
@@ -256,6 +275,19 @@ post "settings kembalikan password" "$ADM" "/settings/update_password" 303 \
     -d "old_password=SmokePass123&new_password=password&confirm_password=password"
 check "login admin password lama" "$BASE/dashboard" "$(login "$ADM" Administrator password)"
 q <<< "UPDATE users SET must_change_password=1 WHERE username='Administrator'"
+
+echo "== Jenjang pendidikan =="
+post "jenjang -> Kuliah" "$ADM" "/settings/update_jenjang" 303 -d "jenjang=Kuliah"
+get "label mahasiswa (Kuliah)" "$ADM" "/mahasiswa" 200
+check "label berubah ke Mahasiswa" "1" "$(grep -c 'Tambah Mahasiswa' "$BODY")"
+post "jenjang -> SD" "$ADM" "/settings/update_jenjang" 303 -d "jenjang=SD"
+get "label siswa (SD)" "$ADM" "/mahasiswa" 200
+check "label berubah ke Siswa" "1" "$(grep -c 'Tambah Siswa' "$BODY")"
+post "jenjang tidak valid" "$ADM" "/settings/update_jenjang" 303 -d "jenjang=XYZ"
+check "jenjang tetap SD" "SD" "$(q <<< 'SELECT value FROM app_settings WHERE `key`="jenjang"')"
+post "dosen ubah jenjang (ditolak)" "$DOS" "/settings/update_jenjang" 303 -d "jenjang=SMP"
+check "jenjang tidak berubah oleh dosen" "SD" "$(q <<< 'SELECT value FROM app_settings WHERE `key`="jenjang"')"
+post "reset jenjang SMP" "$ADM" "/settings/update_jenjang" 303 -d "jenjang=SMP"
 
 echo "== Hapus data uji =="
 get "delete soal"           "$ADM" "/soal/delete/$SOAL" 302

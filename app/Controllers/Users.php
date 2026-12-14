@@ -52,6 +52,74 @@ class Users extends BaseController
         return view('users/edit', $data);
     }
 
+    public function create()
+    {
+        if (! $this->auth->isAdmin()) {
+            return redirect()->to('dashboard');
+        }
+
+        return view('users/create', [
+            'title' => 'Tambah Admin',
+            'user'  => $this->auth->user(),
+        ]);
+    }
+
+    public function store()
+    {
+        if (! $this->auth->isAdmin()) {
+            return redirect()->to('dashboard');
+        }
+
+        $rules = [
+            'first_name' => 'required|max_length[50]',
+            'last_name'  => 'permit_empty|max_length[50]',
+            'username'   => 'required|alpha_dash|min_length[3]|max_length[100]|is_unique[users.username]',
+            'email'      => 'required|valid_email|is_unique[users.email]',
+            'phone'      => 'permit_empty|max_length[20]',
+            'password'   => 'required|min_length[8]',
+        ];
+
+        if (! $this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
+        $adminGroup = $this->db->table('groups')->where('name', 'admin')->get()->getRow();
+        if (! $adminGroup) {
+            return redirect()->back()->withInput()->with('errors', ['Group admin tidak ditemukan.']);
+        }
+
+        $this->db->transBegin();
+
+        $userId = $this->usersModel->insert([
+            'ip_address'           => $this->request->getIPAddress(),
+            'username'             => $this->request->getPost('username'),
+            'password'             => password_hash($this->request->getPost('password'), PASSWORD_BCRYPT),
+            'email'                => $this->request->getPost('email'),
+            'first_name'           => $this->request->getPost('first_name'),
+            'last_name'            => $this->request->getPost('last_name'),
+            'phone'                => $this->request->getPost('phone'),
+            'created_on'           => time(),
+            'active'               => 1,
+            'must_change_password' => 1,
+        ], true);
+
+        if ($userId) {
+            $this->db->table('users_groups')->insert([
+                'user_id'  => $userId,
+                'group_id' => $adminGroup->id,
+            ]);
+        }
+
+        if (! $userId || $this->db->transStatus() === false) {
+            $this->db->transRollback();
+            return redirect()->back()->withInput()->with('errors', ['Gagal menyimpan admin baru.']);
+        }
+
+        $this->db->transCommit();
+
+        return redirect()->to('users')->with('message', 'Admin account created');
+    }
+
     public function update()
     {
         if (!$this->auth->isAdmin()) {
@@ -61,7 +129,6 @@ class Users extends BaseController
         $id = $this->request->getPost('id');
         $rules = [
             'first_name' => 'required',
-            'last_name'  => 'required',
             'email'      => "required|valid_email|is_unique[users.email,id,{$id}]",
         ];
 

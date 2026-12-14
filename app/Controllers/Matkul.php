@@ -8,7 +8,7 @@ class Matkul extends BaseController
 {
     public function index()
     {
-        $data['title']       = 'Mata Kuliah';
+        $data['title']       = jenjang('mapel');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'matkul';
@@ -30,7 +30,7 @@ class Matkul extends BaseController
             return redirect()->to('/matkul');
         }
 
-        $data['title']       = 'Tambah Matkul';
+        $data['title']       = 'Tambah ' . jenjang('mapel');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'matkul';
@@ -51,7 +51,7 @@ class Matkul extends BaseController
             return redirect()->to('/matkul');
         }
 
-        $data['title']       = 'Edit Matkul';
+        $data['title']       = 'Edit ' . jenjang('mapel');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'matkul';

@@ -6,11 +6,11 @@
 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 max-w-lg">
     <form action="<?= base_url($action) ?>" method="post">
         <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Kelas</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Nama <?= esc(jenjang('kelas')) ?></label>
             <input type="text" name="nama_kelas" value="<?= isset($row) ? esc($row->nama_kelas) : '' ?>" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
         </div>
         <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-1">Jurusan</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1"><?= esc(jenjang('jurusan')) ?></label>
             <select name="jurusan_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
                 <option value="">-- Pilih --</option>
                 <?php foreach ($jurusan_list as $j): ?>

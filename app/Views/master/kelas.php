@@ -4,10 +4,10 @@
 <?= $this->include('partials/flash_error') ?>
 <div class="flex justify-between items-center mb-6">
     <div>
-        <h1 class="text-2xl font-bold text-gray-800">Kelas</h1>
-        <p class="text-gray-600 mt-1">Kelola data kelas</p>
+        <h1 class="text-2xl font-bold text-gray-800"><?= esc(jenjang('kelas')) ?></h1>
+        <p class="text-gray-600 mt-1">Kelola data <?= esc(strtolower(jenjang('kelas'))) ?></p>
     </div>
-    <a href="<?= base_url('kelas/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"><i class="fas fa-plus mr-1"></i> Tambah Kelas</a>
+    <a href="<?= base_url('kelas/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"><i class="fas fa-plus mr-1"></i> Tambah <?= esc(jenjang('kelas')) ?></a>
 </div>
 
 <?php if (session()->getFlashdata('success')): ?>
@@ -19,8 +19,8 @@
         <thead class="bg-gray-50 border-b">
             <tr>
                 <th class="text-left p-3 font-medium text-gray-600">#</th>
-                <th class="text-left p-3 font-medium text-gray-600">Nama Kelas</th>
-                <th class="text-left p-3 font-medium text-gray-600">Jurusan</th>
+                <th class="text-left p-3 font-medium text-gray-600">Nama <?= esc(jenjang('kelas')) ?></th>
+                <th class="text-left p-3 font-medium text-gray-600"><?= esc(jenjang('jurusan')) ?></th>
                 <th class="text-center p-3 font-medium text-gray-600">Aksi</th>
             </tr>
         </thead>
@@ -37,7 +37,7 @@
             </tr>
             <?php endforeach; ?>
             <?php if (empty($kelas)): ?>
-            <tr><td colspan="4" class="p-6 text-center text-gray-500">Belum ada data kelas.</td></tr>
+            <tr><td colspan="4" class="p-6 text-center text-gray-500">Belum ada data <?= esc(strtolower(jenjang('kelas'))) ?>.</td></tr>
             <?php endif; ?>
         </tbody>
     </table>

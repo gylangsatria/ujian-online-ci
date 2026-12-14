@@ -9,7 +9,7 @@ class Mahasiswa extends BaseController
 {
     public function index()
     {
-        $data['title']       = 'Mahasiswa';
+        $data['title']       = jenjang('siswa');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'mahasiswa';
@@ -25,7 +25,7 @@ class Mahasiswa extends BaseController
 
     public function create()
     {
-        $data['title']       = 'Tambah Mahasiswa';
+        $data['title']       = 'Tambah ' . jenjang('siswa');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'mahasiswa';
@@ -93,7 +93,7 @@ class Mahasiswa extends BaseController
 
     public function import()
     {
-        $data['title']       = 'Import Mahasiswa';
+        $data['title']       = 'Import ' . jenjang('siswa');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'mahasiswa';
@@ -211,7 +211,7 @@ class Mahasiswa extends BaseController
     public function update($id)
     {
         $model = model('App\Models\MahasiswaModel');
-        $data['title']       = 'Edit Mahasiswa';
+        $data['title']       = 'Edit ' . jenjang('siswa');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'mahasiswa';

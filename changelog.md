@@ -14,13 +14,14 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 - Bank soal: CRUD, upload file soal, import/export Excel (PhpSpreadsheet).
 - Ujian: jadwal, token, pelaksanaan; Tes mahasiswa: token, kerjakan, simpan jawaban, selesai.
 - Hasil ujian: daftar, detail, cetak PDF (Dompdf).
-- Manajemen user oleh admin: edit, reset password, aktivasi/nonaktivasi.
+- Manajemen user oleh admin: edit, reset password, aktivasi/nonaktivasi, dan tambah admin baru dari halaman Users (password awal wajib diganti saat login pertama).
 - Akun login otomatis saat dosen/mahasiswa ditambahkan (username = NIP/NIM, password awal acak).
 - Footer versi aplikasi.
 - Smoke test end-to-end `tests/smoke.sh` (auth semua role, CRUD master, bank soal + import/export/upload, alur ujian & tes, hasil ujian + PDF, users & settings).
 - Bulk import CSV untuk dosen dan mahasiswa lengkap dengan template unduhan; akun login langsung dibuat dari NIP/NIM + password.
 - Banner peringatan password default setelah login, diarahkan ke halaman ganti password.
 - Seeder data dummy SMP (`SmpSeeder`): 10 guru, 18 siswa, 6 kelas, 10 mapel, 15 soal, 3 ujian, 5 hasil ujian; menghapus semua data kecuali akun Administrator.
+- Pengaturan jenis pendidikan oleh admin (SD, SMP, MTs, SMA, SMK, Kuliah) yang mengubah label menu dan istilah aplikasi (Siswa/Mahasiswa, Guru/Dosen, Mata Pelajaran/Mata Kuliah, Rombel/Jurusan, NIS/NIM).
 
 ### Changed
 
@@ -41,3 +42,4 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 - Hasil ujian tidak bisa dibuka mahasiswa dan error di sisi dosen (route dobel + kolom `nama_matkul` tidak di-join).
 - Delete data yang masih direferensikan (ujian/dosen/matkul/jurusan/kelas/mahasiswa) menghasilkan 500; sekarang ditolak dengan pesan error.
 - Hasil ujian di sisi dosen error `Undefined property: nama_mahasiswa` saat sudah ada nilai; query dosen kini memakai alias yang sama dengan view.
+- Last name pada form edit user kini opsional (sebelumnya wajib diisi).

@@ -19,6 +19,11 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->post('settings/update_password', 'Settings::update_password');
 });
 
+// Admin only: pengaturan aplikasi
+$routes->group('', ['filter' => 'auth:admin'], static function ($routes) {
+    $routes->post('settings/update_jenjang', 'Settings::update_jenjang');
+});
+
 // Admin Only Routes
 $routes->group('', ['filter' => 'auth:admin'], static function ($routes) {
     // Jurusan
@@ -67,6 +72,8 @@ $routes->group('', ['filter' => 'auth:admin'], static function ($routes) {
 
     // User management
     $routes->get('users', 'Users::index');
+    $routes->get('users/create', 'Users::create');
+    $routes->post('users/store', 'Users::store');
     $routes->get('users/edit/(:num)', 'Users::edit/$1');
     $routes->post('users/update', 'Users::update');
     $routes->get('users/delete/(:num)', 'Users::delete/$1');

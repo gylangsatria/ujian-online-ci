@@ -27,6 +27,29 @@
     <?php endif; ?>
 
     <div class="mb-8">
+        <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b pb-2">Jenis Pendidikan</h3>
+        <?php if ($group_name === 'admin'): ?>
+            <p class="text-sm text-gray-500 mb-3">Label menu dan istilah di aplikasi mengikuti pilihan ini.</p>
+            <form action="<?= base_url('settings/update_jenjang') ?>" method="post" class="flex flex-wrap items-end gap-2">
+                <?= csrf_field() ?>
+                <div class="flex-1 min-w-48">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="jenjang">Jenjang</label>
+                    <select id="jenjang" name="jenjang" class="shadow border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                        <?php foreach ($profiles as $kode => $profil): ?>
+                            <option value="<?= esc($kode) ?>" <?= $kode === $jenjang_aktif ? 'selected' : '' ?>><?= esc($profil['nama']) ?> (<?= esc($kode) ?>)</option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+                    Simpan
+                </button>
+            </form>
+        <?php else: ?>
+            <p class="text-sm text-gray-600">Jenis pendidikan: <strong><?= esc($profiles[$jenjang_aktif]['nama'] ?? $jenjang_aktif) ?></strong></p>
+        <?php endif; ?>
+    </div>
+
+    <div class="mb-8">
         <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b pb-2">Change Password</h3>
         <form action="<?= base_url('settings/update_password') ?>" method="post">
             <?= csrf_field() ?>

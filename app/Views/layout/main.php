@@ -33,14 +33,14 @@
 
             <?php if (($group_name ?? session()->get('group_name')) === 'admin'): ?>
             <div class="text-xs text-gray-500 uppercase tracking-wider px-4 pt-4 pb-1">Master</div>
-            <a href="<?= base_url('jurusan') ?>" class="sidebar-link"><i class="fas fa-building w-5 text-center"></i> Jurusan</a>
-            <a href="<?= base_url('matkul') ?>" class="sidebar-link"><i class="fas fa-book w-5 text-center"></i> Matkul</a>
-            <a href="<?= base_url('dosen') ?>" class="sidebar-link"><i class="fas fa-chalkboard-user w-5 text-center"></i> Dosen</a>
-            <a href="<?= base_url('kelas') ?>" class="sidebar-link"><i class="fas fa-people-group w-5 text-center"></i> Kelas</a>
-            <a href="<?= base_url('mahasiswa') ?>" class="sidebar-link"><i class="fas fa-user-graduate w-5 text-center"></i> Mahasiswa</a>
+            <a href="<?= base_url('jurusan') ?>" class="sidebar-link"><i class="fas fa-building w-5 text-center"></i> <?= esc(jenjang('jurusan')) ?></a>
+            <a href="<?= base_url('matkul') ?>" class="sidebar-link"><i class="fas fa-book w-5 text-center"></i> <?= esc(jenjang('mapel')) ?></a>
+            <a href="<?= base_url('dosen') ?>" class="sidebar-link"><i class="fas fa-chalkboard-user w-5 text-center"></i> <?= esc(jenjang('guru')) ?></a>
+            <a href="<?= base_url('kelas') ?>" class="sidebar-link"><i class="fas fa-people-group w-5 text-center"></i> <?= esc(jenjang('kelas')) ?></a>
+            <a href="<?= base_url('mahasiswa') ?>" class="sidebar-link"><i class="fas fa-user-graduate w-5 text-center"></i> <?= esc(jenjang('siswa')) ?></a>
             <div class="text-xs text-gray-500 uppercase tracking-wider px-4 pt-4 pb-1">Relasi</div>
-            <a href="<?= base_url('jurusan-matkul') ?>" class="sidebar-link"><i class="fas fa-link w-5 text-center"></i> Jurusan-Matkul</a>
-            <a href="<?= base_url('kelas-dosen') ?>" class="sidebar-link"><i class="fas fa-chalkboard w-5 text-center"></i> Kelas-Dosen</a>
+            <a href="<?= base_url('jurusan-matkul') ?>" class="sidebar-link"><i class="fas fa-link w-5 text-center"></i> <?= esc(jenjang('jurusan')) ?>-<?= esc(jenjang('mapel')) ?></a>
+            <a href="<?= base_url('kelas-dosen') ?>" class="sidebar-link"><i class="fas fa-chalkboard w-5 text-center"></i> <?= esc(jenjang('kelas')) ?>-<?= esc(jenjang('guru')) ?></a>
             <div class="text-xs text-gray-500 uppercase tracking-wider px-4 pt-4 pb-1">Lainnya</div>
             <a href="<?= base_url('soal') ?>" class="sidebar-link"><i class="fas fa-question-circle w-5 text-center"></i> Bank Soal</a>
             <a href="<?= base_url('ujian') ?>" class="sidebar-link"><i class="fas fa-pencil-alt w-5 text-center"></i> Ujian</a>

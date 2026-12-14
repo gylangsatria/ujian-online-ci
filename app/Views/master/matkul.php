@@ -4,11 +4,11 @@
 <?= $this->include('partials/flash_error') ?>
 <div class="flex justify-between items-center mb-6">
     <div>
-        <h1 class="text-2xl font-bold text-gray-800">Mata Kuliah</h1>
-        <p class="text-gray-600 mt-1">Kelola data mata kuliah</p>
+        <h1 class="text-2xl font-bold text-gray-800"><?= esc(jenjang('mapel')) ?></h1>
+        <p class="text-gray-600 mt-1">Kelola data <?= esc(strtolower(jenjang('mapel'))) ?></p>
     </div>
     <a href="<?= base_url('matkul/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">
-        <i class="fas fa-plus mr-1"></i> Tambah Matkul
+        <i class="fas fa-plus mr-1"></i> Tambah <?= esc(jenjang('mapel')) ?>
     </a>
 </div>
 
@@ -21,7 +21,7 @@
         <thead class="bg-gray-50 border-b">
             <tr>
                 <th class="text-left p-3 font-medium text-gray-600">#</th>
-                <th class="text-left p-3 font-medium text-gray-600">Nama Matkul</th>
+                <th class="text-left p-3 font-medium text-gray-600">Nama <?= esc(jenjang('mapel')) ?></th>
                 <th class="text-center p-3 font-medium text-gray-600">Aksi</th>
             </tr>
         </thead>
@@ -37,7 +37,7 @@
             </tr>
             <?php endforeach; ?>
             <?php if (empty($matkul)): ?>
-            <tr><td colspan="3" class="p-6 text-center text-gray-500">Belum ada data matkul.</td></tr>
+            <tr><td colspan="3" class="p-6 text-center text-gray-500">Belum ada data <?= esc(strtolower(jenjang('mapel'))) ?>.</td></tr>
             <?php endif; ?>
         </tbody>
     </table>

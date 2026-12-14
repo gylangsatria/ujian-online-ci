@@ -7,11 +7,30 @@ class Settings extends BaseController
     public function index()
     {
         $data = [
-            'title' => 'Settings',
-            'user'  => $this->auth->user(),
+            'title'         => 'Settings',
+            'user'          => $this->auth->user(),
+            'group_name'    => $this->auth->getGroupName(),
+            'profiles'      => config(\Config\Jenjang::class)->profiles,
+            'jenjang_aktif' => jenjang_aktif(),
         ];
 
         return view('settings', $data);
+    }
+
+    public function update_jenjang()
+    {
+        if (! $this->auth->isAdmin()) {
+            return redirect()->to('dashboard');
+        }
+
+        $kode = (string) $this->request->getPost('jenjang');
+        if (! array_key_exists($kode, config(\Config\Jenjang::class)->profiles)) {
+            return redirect()->to('settings')->with('error', 'Jenis pendidikan tidak valid.');
+        }
+
+        $this->db->table('app_settings')->replace(['key' => 'jenjang', 'value' => $kode]);
+
+        return redirect()->to('settings')->with('message', 'Jenis pendidikan diperbarui menjadi ' . $kode . '.');
     }
 
     public function update_password()

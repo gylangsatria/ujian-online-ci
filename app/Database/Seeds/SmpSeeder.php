@@ -29,6 +29,10 @@ class SmpSeeder extends Seeder
         $db->table('users_groups')->where('user_id', 1)->delete();
         $db->table('users_groups')->insert(['user_id' => 1, 'group_id' => 1]);
 
+        if ($db->tableExists('app_settings')) {
+            $db->table('app_settings')->replace(['key' => 'jenjang', 'value' => 'SMP']);
+        }
+
         $db->table('groups')->truncate();
         $db->table('groups')->insertBatch([
             ['id' => 1, 'name' => 'admin',     'description' => 'Administrator'],

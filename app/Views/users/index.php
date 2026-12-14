@@ -4,6 +4,7 @@
 <div class="bg-white rounded-lg shadow p-6">
     <div class="flex justify-between items-center mb-4">
         <h2 class="text-2xl font-bold text-gray-800"><?= $title ?></h2>
+        <a href="<?= base_url('users/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"><i class="fas fa-user-plus mr-1"></i> Tambah Admin</a>
     </div>
 
     <?php if (session()->getFlashdata('message')) : ?>

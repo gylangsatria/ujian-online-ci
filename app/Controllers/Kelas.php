@@ -9,7 +9,7 @@ class Kelas extends BaseController
 {
     public function index()
     {
-        $data['title']       = 'Kelas';
+        $data['title']       = jenjang('kelas');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'kelas';
@@ -24,7 +24,7 @@ class Kelas extends BaseController
 
     public function create()
     {
-        $data['title']        = 'Tambah Kelas';
+        $data['title']        = 'Tambah ' . jenjang('kelas');
         $data['group_name']   = $this->auth->getGroupName();
         $data['user_name']    = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu']  = 'kelas';
@@ -47,7 +47,7 @@ class Kelas extends BaseController
     public function update($id)
     {
         $model = model('App\Models\KelasModel');
-        $data['title']        = 'Edit Kelas';
+        $data['title']        = 'Edit ' . jenjang('kelas');
         $data['group_name']   = $this->auth->getGroupName();
         $data['user_name']    = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu']  = 'kelas';

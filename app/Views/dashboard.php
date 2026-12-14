@@ -12,7 +12,7 @@
     <div class="stat-card">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-sm text-gray-500">Jurusan</p>
+                <p class="text-sm text-gray-500"><?= esc(jenjang('jurusan')) ?></p>
                 <p class="text-3xl font-bold text-gray-800 mt-1"><?= $count_jurusan ?></p>
             </div>
             <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
@@ -24,7 +24,7 @@
     <div class="stat-card">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-sm text-gray-500">Matkul</p>
+                <p class="text-sm text-gray-500"><?= esc(jenjang('mapel')) ?></p>
                 <p class="text-3xl font-bold text-gray-800 mt-1"><?= $count_matkul ?></p>
             </div>
             <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
@@ -36,7 +36,7 @@
     <div class="stat-card">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-sm text-gray-500">Dosen</p>
+                <p class="text-sm text-gray-500"><?= esc(jenjang('guru')) ?></p>
                 <p class="text-3xl font-bold text-gray-800 mt-1"><?= $count_dosen ?></p>
             </div>
             <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">
@@ -48,7 +48,7 @@
     <div class="stat-card">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-sm text-gray-500">Mahasiswa</p>
+                <p class="text-sm text-gray-500"><?= esc(jenjang('siswa')) ?></p>
                 <p class="text-3xl font-bold text-gray-800 mt-1"><?= $count_mahasiswa ?></p>
             </div>
             <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
@@ -60,7 +60,7 @@
     <div class="stat-card">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-sm text-gray-500">Kelas</p>
+                <p class="text-sm text-gray-500"><?= esc(jenjang('kelas')) ?></p>
                 <p class="text-3xl font-bold text-gray-800 mt-1"><?= $count_kelas ?></p>
             </div>
             <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-600">
@@ -174,7 +174,7 @@
     <div class="stat-card">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-sm text-gray-500">Kelas</p>
+                <p class="text-sm text-gray-500"><?= esc(jenjang('kelas')) ?></p>
                 <p class="text-3xl font-bold text-gray-800 mt-1"><?= $count_kelas ?></p>
             </div>
             <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center text-teal-600">

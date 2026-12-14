@@ -27,9 +27,9 @@
 
         <div class="mb-4">
             <label class="block text-gray-700 text-sm font-bold mb-2" for="last_name">
-                Last Name
+                Last Name (optional)
             </label>
-            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="last_name" name="last_name" type="text" value="<?= old('last_name', $data->last_name) ?>" required>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="last_name" name="last_name" type="text" value="<?= old('last_name', $data->last_name) ?>">
         </div>
 
         <div class="mb-4">

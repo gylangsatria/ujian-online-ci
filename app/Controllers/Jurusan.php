@@ -8,7 +8,7 @@ class Jurusan extends BaseController
 {
     public function index()
     {
-        $data['title']      = 'Jurusan';
+        $data['title']      = jenjang('jurusan');
         $data['group_name'] = $this->auth->getGroupName();
         $data['user_name']  = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'jurusan';
@@ -30,7 +30,7 @@ class Jurusan extends BaseController
             return redirect()->to('/jurusan');
         }
 
-        $data['title']      = 'Tambah Jurusan';
+        $data['title']      = 'Tambah ' . jenjang('jurusan');
         $data['group_name'] = $this->auth->getGroupName();
         $data['user_name']  = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'jurusan';
@@ -51,7 +51,7 @@ class Jurusan extends BaseController
             return redirect()->to('/jurusan');
         }
 
-        $data['title']       = 'Edit Jurusan';
+        $data['title']       = 'Edit ' . jenjang('jurusan');
         $data['group_name']  = $this->auth->getGroupName();
         $data['user_name']   = session()->get('first_name') . ' ' . session()->get('last_name');
         $data['active_menu'] = 'jurusan';

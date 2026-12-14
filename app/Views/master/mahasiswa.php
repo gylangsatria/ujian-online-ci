@@ -4,12 +4,12 @@
 <?= $this->include('partials/flash_error') ?>
 <div class="flex justify-between items-center mb-6">
     <div>
-        <h1 class="text-2xl font-bold text-gray-800">Mahasiswa</h1>
-        <p class="text-gray-600 mt-1">Kelola data mahasiswa</p>
+        <h1 class="text-2xl font-bold text-gray-800"><?= esc(jenjang('siswa')) ?></h1>
+        <p class="text-gray-600 mt-1">Kelola data <?= esc(strtolower(jenjang('siswa'))) ?></p>
     </div>
     <div class="flex gap-2">
         <a href="<?= base_url('mahasiswa/import') ?>" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200"><i class="fas fa-file-csv mr-1"></i> Import CSV</a>
-        <a href="<?= base_url('mahasiswa/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"><i class="fas fa-plus mr-1"></i> Tambah Mahasiswa</a>
+        <a href="<?= base_url('mahasiswa/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"><i class="fas fa-plus mr-1"></i> Tambah <?= esc(jenjang('siswa')) ?></a>
     </div>
 </div>
 
@@ -22,11 +22,11 @@
         <thead class="bg-gray-50 border-b">
             <tr>
                 <th class="text-left p-3 font-medium text-gray-600">#</th>
-                <th class="text-left p-3 font-medium text-gray-600">NIM</th>
+                <th class="text-left p-3 font-medium text-gray-600"><?= esc(jenjang('id_siswa')) ?></th>
                 <th class="text-left p-3 font-medium text-gray-600">Nama</th>
                 <th class="text-left p-3 font-medium text-gray-600">Email</th>
                 <th class="text-center p-3 font-medium text-gray-600">JK</th>
-                <th class="text-left p-3 font-medium text-gray-600">Kelas</th>
+                <th class="text-left p-3 font-medium text-gray-600"><?= esc(jenjang('kelas')) ?></th>
                 <th class="text-center p-3 font-medium text-gray-600">Aksi</th>
             </tr>
         </thead>
@@ -46,7 +46,7 @@
             </tr>
             <?php endforeach; ?>
             <?php if (empty($mahasiswa)): ?>
-            <tr><td colspan="7" class="p-6 text-center text-gray-500">Belum ada data mahasiswa.</td></tr>
+            <tr><td colspan="7" class="p-6 text-center text-gray-500">Belum ada data <?= esc(strtolower(jenjang('siswa'))) ?>.</td></tr>
             <?php endif; ?>
         </tbody>
     </table>

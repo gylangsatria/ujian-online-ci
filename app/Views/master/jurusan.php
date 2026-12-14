@@ -4,11 +4,11 @@
 <?= $this->include('partials/flash_error') ?>
 <div class="flex justify-between items-center mb-6">
     <div>
-        <h1 class="text-2xl font-bold text-gray-800">Jurusan</h1>
-        <p class="text-gray-600 mt-1">Kelola data jurusan</p>
+        <h1 class="text-2xl font-bold text-gray-800"><?= esc(jenjang('jurusan')) ?></h1>
+        <p class="text-gray-600 mt-1">Kelola data <?= esc(strtolower(jenjang('jurusan'))) ?></p>
     </div>
     <a href="<?= base_url('jurusan/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">
-        <i class="fas fa-plus mr-1"></i> Tambah Jurusan
+        <i class="fas fa-plus mr-1"></i> Tambah <?= esc(jenjang('jurusan')) ?>
     </a>
 </div>
 
@@ -23,7 +23,7 @@
         <thead class="bg-gray-50 border-b">
             <tr>
                 <th class="text-left p-3 font-medium text-gray-600">#</th>
-                <th class="text-left p-3 font-medium text-gray-600">Nama Jurusan</th>
+                <th class="text-left p-3 font-medium text-gray-600">Nama <?= esc(jenjang('jurusan')) ?></th>
                 <th class="text-center p-3 font-medium text-gray-600">Aksi</th>
             </tr>
         </thead>
@@ -44,7 +44,7 @@
             <?php endforeach; ?>
             <?php if (empty($jurusan)): ?>
             <tr>
-                <td colspan="3" class="p-6 text-center text-gray-500">Belum ada data jurusan.</td>
+                <td colspan="3" class="p-6 text-center text-gray-500">Belum ada data <?= esc(strtolower(jenjang('jurusan'))) ?>.</td>
             </tr>
             <?php endif; ?>
         </tbody>

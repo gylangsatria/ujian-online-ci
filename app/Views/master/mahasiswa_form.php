@@ -14,7 +14,7 @@
     <?php endif; ?>
     <form action="<?= base_url($action) ?>" method="post">
         <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-1">NIM</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1"><?= esc(jenjang('id_siswa')) ?></label>
             <input type="text" name="nim" value="<?= isset($row) ? esc($row->nim) : '' ?>" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
         </div>
         <div class="mb-4">
@@ -33,7 +33,7 @@
             </select>
         </div>
         <div class="mb-4">
-            <label class="block text-sm font-medium text-gray-700 mb-1">Kelas</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1"><?= esc(jenjang('kelas')) ?></label>
             <select name="kelas_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
                 <option value="">-- Pilih --</option>
                 <?php foreach ($kelas_list as $k): ?>

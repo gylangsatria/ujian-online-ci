@@ -87,7 +87,7 @@ Login via **username** (NIP/NIM) — password ada di seed data.
 | Dosen | 01234567 | password |
 | Mahasiswa | 12183018 | password |
 
-Dosen dan mahasiswa yang ditambahkan lewat menu **Dosen**/**Mahasiswa** otomatis mendapat akun login (username = NIP/NIM, password awal acak yang ditampilkan sekali setelah disimpan). Admin dapat menonaktifkan akun atau mereset password lewat menu **Users**.
+Dosen dan mahasiswa yang ditambahkan lewat menu **Dosen**/**Mahasiswa** otomatis mendapat akun login (username = NIP/NIM, password awal acak yang ditampilkan sekali setelah disimpan). Admin dapat menonaktifkan akun atau mereset password lewat menu **Users**, dan menambah admin lain lewat tombol **Tambah Admin** (password awal wajib diganti saat login pertama).
 
 ## Bulk Import
 
@@ -130,6 +130,12 @@ docker exec ci4-app php spark db:seed SmpSeeder
 ```
 
 Password semua akun: `password`. Contoh login: guru `1980010101`, siswa `2024001`. Semua akun ditandai wajib ganti password.
+
+## Jenis Pendidikan (admin)
+
+**Settings → Jenis Pendidikan** (admin saja) mengubah label aplikasi sesuai jenjang: `SD`, `SMP`, `MTs`, `SMA`, `SMK`, atau `Kuliah`.
+
+Contoh pemetaan: siswa → `Siswa`/`Mahasiswa`, guru → `Guru`/`Dosen`, mapel → `Mata Pelajaran`/`Mata Kuliah`, jurusan → `Rombel`/`Jurusan`, ID → `NIS`/`NIM`. Label sidebar, judul halaman, tombol, dan header tabel ikut berubah. Pilihan disimpan di tabel `app_settings`.
 
 ## Testing
 

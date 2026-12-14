@@ -1567,3 +1567,15 @@ ALTER TABLE `h_ujian` AUTO_INCREMENT = 51;
 
 SET FOREIGN_KEY_CHECKS = 1;
 COMMIT;
+--
+-- Table structure for table `app_settings`
+--
+
+CREATE TABLE IF NOT EXISTS `app_settings` (
+  `key` varchar(50) NOT NULL,
+  `value` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+INSERT INTO `app_settings` (`key`, `value`) VALUES ('jenjang', 'SMP')
+ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);
