@@ -65,6 +65,8 @@ Jika memakai `docker-compose.yml` bawaan, ubah juga `CI_ENVIRONMENT=development`
 
 Cloudflare Tunnel diarahkan ke `http://localhost:${WEB_PORT}` (default `8080`), bukan port 80 host.
 
+Jika `ci4-db` unhealthy saat boot pertama, cek `docker compose logs db`. Healthcheck MySQL memakai `start_period: 90s` + 12 retry karena inisialisasi `sql/init.sql` di disk lambat bisa lama. Kalau log berisi `Initialization script failed`, volume setengah jadi tidak akan menjalankan init ulang: hapus volume (`docker compose down -v`) lalu `docker compose up -d`.
+
 ## Struktur
 
 ```
@@ -152,6 +154,13 @@ Password semua akun: `password`. Contoh login: guru `1980010101`, siswa `2024001
 **Settings → Jenis Pendidikan** (admin saja) mengubah label aplikasi sesuai jenjang: `SD`, `SMP`, `MTs`, `SMA`, `SMK`, atau `Kuliah`.
 
 Contoh pemetaan: siswa → `Siswa`/`Mahasiswa`, guru → `Guru`/`Dosen`, mapel → `Mata Pelajaran`/`Mata Kuliah`, jurusan → `Rombel`/`Jurusan`, ID → `NIS`/`NIM`. Label sidebar, judul halaman, tombol, dan header tabel ikut berubah. Pilihan disimpan di tabel `app_settings`.
+
+## Berdampingan dengan aplikasi lain
+
+- Satu host port hanya boleh dipakai satu container. Set `WEB_PORT`, `PMA_PORT`, `DB_PORT` unik di `.env` (mis. `8090`, `8091`, `3307`); jangan pakai port 80 milik reverse proxy/Ghost.
+- Cloudflare Tunnel memilih backend berdasarkan hostname, bukan port. Urutan ingress penting: hostname spesifik dulu, catch-all terakhir `http_status:404`. Jangan mengarahkan dua hostname ke service yang sama.
+- Jika `cloudflared` me-resolve nama container, satukan network-nya dengan `docker network connect <network-cloudflared> ci4-web` (atau deklarasikan external network di compose) dan arahkan service ke `http://ci4-web:80`.
+- Jika memakai reverse proxy di host (nginx/caddy), cukup proxy `ujian.domain` ke `http://127.0.0.1:${WEB_PORT}`; Ghost tetap di port internalnya.
 
 ## Testing
 
