@@ -52,6 +52,9 @@ Variabel `MYSQL_*` dipakai oleh container MySQL.
 `database.default.*` dipakai oleh aplikasi.  
 Keduanya harus **sama** nilainya.
 
+- `app.baseURL` harus origin + trailing slash, tanpa path: `https://domain.com/` (bukan `https://domain.com/login`).
+- `database.default.hostname` harus nama service compose (`db`), bukan `container_name`.
+
 ## Produksi di balik Cloudflare Tunnel
 
 Redirect absolut (`redirect()->to()`, `base_url()`) memakai `app.baseURL`, bukan header Host. Set domain publik di `.env` server:

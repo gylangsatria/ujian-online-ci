@@ -19,7 +19,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      - CI_ENVIRONMENT=development
+      - CI_ENVIRONMENT=${CI_ENVIRONMENT:-production}
 
   web:
     image: nginx:1.25-alpine
@@ -69,7 +69,7 @@ services:
     environment:
       PMA_HOST: db
       PMA_USER: root
-      PMA_PASSWORD: rootpass
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     depends_on:
       - db
     networks:
