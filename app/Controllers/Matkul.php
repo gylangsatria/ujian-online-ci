@@ -66,4 +66,10 @@ class Matkul extends BaseController
         $model = model('App\Models\MatkulModel');
         return $this->hapus(static fn () => $model->delete($id), '/matkul', 'Matkul');
     }
+
+    public function bulk_delete()
+    {
+        $model = model('App\Models\MatkulModel');
+        return $this->bulkHapus(static fn ($id) => $model->delete($id), '/matkul', 'Matkul');
+    }
 }

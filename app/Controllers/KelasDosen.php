@@ -60,4 +60,10 @@ class KelasDosen extends BaseController
         session()->setFlashdata('success', 'Relasi berhasil dihapus.');
         return redirect()->to('/kelas-dosen');
     }
+
+    public function bulk_delete()
+    {
+        $model = model('App\Models\KelasDosenModel');
+        return $this->bulkHapus(static fn ($id) => $model->delete($id), '/kelas-dosen', 'Relasi');
+    }
 }

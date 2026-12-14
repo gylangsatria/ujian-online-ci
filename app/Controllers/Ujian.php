@@ -170,4 +170,20 @@ class Ujian extends BaseController
 
         return $this->hapus(fn () => $this->ujianModel->delete($id), '/ujian', 'Ujian');
     }
+
+    public function bulk_delete()
+    {
+        return $this->bulkHapus(function ($id) {
+            $ujian = $this->ujianModel->find($id);
+            if (!$ujian) {
+                return false;
+            }
+
+            if ($this->auth->isDosen() && $ujian->dosen_id != session()->get('dosen_id')) {
+                return false;
+            }
+
+            return (bool) $this->ujianModel->delete($id);
+        }, '/ujian', 'Ujian');
+    }
 }

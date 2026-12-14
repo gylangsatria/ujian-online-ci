@@ -242,4 +242,10 @@ class Mahasiswa extends BaseController
         $model = model('App\Models\MahasiswaModel');
         return $this->hapus(static fn () => $model->delete($id), '/mahasiswa', 'Mahasiswa');
     }
+
+    public function bulk_delete()
+    {
+        $model = model('App\Models\MahasiswaModel');
+        return $this->bulkHapus(static fn ($id) => $model->delete($id), '/mahasiswa', 'Mahasiswa');
+    }
 }

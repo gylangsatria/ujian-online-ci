@@ -54,4 +54,10 @@ class JurusanMatkul extends BaseController
         session()->setFlashdata('success', 'Relasi berhasil dihapus.');
         return redirect()->to('/jurusan-matkul');
     }
+
+    public function bulk_delete()
+    {
+        $model = model('App\Models\JurusanMatkulModel');
+        return $this->bulkHapus(static fn ($id) => $model->delete($id), '/jurusan-matkul', 'Relasi');
+    }
 }

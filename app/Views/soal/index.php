@@ -26,10 +26,12 @@
 <div class="mb-4 p-3 bg-red-100 border border-red-300 text-red-800 rounded-lg text-sm"><?= esc(session()->getFlashdata('error')) ?></div>
 <?php endif; ?>
 
+<?= view('partials/bulk_form_open', ['action' => 'soal/bulk_delete']) ?>
 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
     <table class="w-full text-sm">
         <thead class="bg-gray-50 border-b">
             <tr>
+                <th class="p-3 w-10"><input type="checkbox" data-bulk-all class="rounded border-gray-300"></th>
                 <th class="text-left p-3 font-medium text-gray-600">#</th>
                 <th class="text-left p-3 font-medium text-gray-600">Soal</th>
                 <th class="text-left p-3 font-medium text-gray-600">Matkul</th>
@@ -42,6 +44,7 @@
         <tbody class="divide-y divide-gray-100">
             <?php $i = 1; foreach ($soal as $row): ?>
             <tr class="hover:bg-gray-50">
+                <td class="p-3"><input type="checkbox" name="ids[]" value="<?= $row->id_soal ?>" data-bulk-item class="rounded border-gray-300"></td>
                 <td class="p-3 text-gray-500"><?= $i++ ?></td>
                 <td class="p-3 max-w-xs">
                     <div class="truncate text-gray-800 font-medium"><?= esc(strip_tags($row->soal)) ?></div>
@@ -62,9 +65,10 @@
             </tr>
             <?php endforeach; ?>
             <?php if (empty($soal)): ?>
-            <tr><td colspan="7" class="p-6 text-center text-gray-500">Belum ada soal.</td></tr>
+            <tr><td colspan="8" class="p-6 text-center text-gray-500">Belum ada soal.</td></tr>
             <?php endif; ?>
         </tbody>
     </table>
 </div>
+</form>
 <?= $this->endSection() ?>

@@ -170,6 +170,20 @@ class Users extends BaseController
         return redirect()->to('users')->with('message', 'User deleted successfully');
     }
 
+    public function bulk_delete()
+    {
+        if (!$this->auth->isAdmin()) {
+            return redirect()->to('dashboard');
+        }
+
+        $self = (int) $this->auth->user()->id;
+        return $this->bulkHapus(
+            fn ($id) => $id !== $self && $this->usersModel->delete($id),
+            'users',
+            'User'
+        );
+    }
+
     public function activate($id)
     {
         if (!$this->auth->isAdmin()) {

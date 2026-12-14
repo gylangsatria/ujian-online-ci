@@ -2,6 +2,9 @@
 
 <?= $this->section('content') ?>
 <?= $this->include('partials/flash_error') ?>
+<?php if (session()->getFlashdata('success')): ?>
+<div class="mb-4 p-3 bg-green-100 border border-green-300 text-green-800 rounded-lg text-sm"><?= esc(session()->getFlashdata('success')) ?></div>
+<?php endif; ?>
 <div class="mb-6 flex justify-between items-center">
     <div>
         <h1 class="text-2xl font-bold text-gray-800"><?= esc($title) ?></h1>
@@ -12,11 +15,13 @@
     </a>
 </div>
 
+<?= view('partials/bulk_form_open', ['action' => 'ujian/bulk_delete']) ?>
 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
                 <tr class="bg-gray-50 border-b border-gray-200">
+                    <th class="px-6 py-4"><input type="checkbox" data-bulk-all class="rounded border-gray-300"></th>
                     <th class="px-6 py-4 text-sm font-semibold text-gray-600">No.</th>
                     <th class="px-6 py-4 text-sm font-semibold text-gray-600">Nama Ujian</th>
                     <th class="px-6 py-4 text-sm font-semibold text-gray-600">Mata Kuliah</th>
@@ -29,6 +34,7 @@
             <tbody class="divide-y divide-gray-200">
                 <?php $no = 1; foreach ($ujian as $u) : ?>
                 <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4"><input type="checkbox" name="ids[]" value="<?= $u->id_ujian ?>" data-bulk-item class="rounded border-gray-300"></td>
                     <td class="px-6 py-4 text-sm text-gray-600"><?= $no++ ?></td>
                     <td class="px-6 py-4 text-sm font-medium text-gray-900"><?= esc($u->nama_ujian) ?></td>
                     <td class="px-6 py-4 text-sm text-gray-600">
@@ -63,13 +69,14 @@
                 <?php endforeach; ?>
                 <?php if (empty($ujian)): ?>
                 <tr>
-                    <td colspan="7" class="px-6 py-10 text-center text-gray-500 italic">Belum ada data ujian.</td>
+                    <td colspan="8" class="px-6 py-10 text-center text-gray-500 italic">Belum ada data ujian.</td>
                 </tr>
                 <?php endif; ?>
             </tbody>
         </table>
     </div>
 </div>
+</form>
 
 <script>
 $(document).ready(function() {

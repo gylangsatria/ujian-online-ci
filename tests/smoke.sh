@@ -28,6 +28,7 @@ DELETE FROM dosen WHERE nip IN ('99990001','99991003');
 DELETE FROM kelas WHERE nama_kelas = 'Smoke Kelas';
 DELETE FROM matkul WHERE nama_matkul = 'Smoke Matkul';
 DELETE FROM jurusan WHERE nama_jurusan = 'Smoke Jurusan';
+DELETE FROM jurusan WHERE nama_jurusan LIKE 'Smoke Bulk%';
 UPDATE app_settings SET value = 'SMP';
 SQL
     rm -rf "$JARS"
@@ -86,6 +87,19 @@ for p in dashboard jurusan jurusan/create matkul matkul/create dosen dosen/creat
 done
 
 get "admin GET /jurusan/update/1" "$ADM" "/jurusan/update/1" 200
+get "settings admin"            "$ADM" "/settings" 200
+check "kartu backup tampil" "1" "$(grep -c 'Backup Data' "$BODY")"
+get "bantuan admin"             "$ADM" "/bantuan" 200
+check "bantuan role admin" "1" "$(grep -c 'Panduan Admin' "$BODY")"
+get "bantuan dosen"             "$DOS" "/bantuan?role=dosen" 200
+check "bantuan role dosen" "1" "$(grep -c 'Membuat jadwal ujian' "$BODY")"
+get "bantuan mahasiswa"         "$MHS" "/bantuan?role=mahasiswa" 200
+check "bantuan role mahasiswa" "1" "$(grep -c 'Cara mengerjakan ujian' "$BODY")"
+get "backup admin"              "$ADM" "/settings/backup" 200
+check "format backup" "1" "$(grep -c '"format":"ujian-online-backup"' "$BODY")"
+get "backup dosen (denied)"     "$DOS" "/settings/backup" 302
+post "restore password salah"   "$ADM" "/settings/restore" 303 -d "confirm_password=salah&konfirmasi=PULIHKAN"
+post "hapus semua password salah" "$ADM" "/settings/delete_all" 303 -d "confirm_password=salah&konfirmasi=HAPUS SEMUA"
 get "dosen GET /dashboard"        "$DOS" "/dashboard" 200
 get "dosen GET /soal"             "$DOS" "/soal" 200
 get "dosen GET /ujian"            "$DOS" "/ujian" 200
@@ -288,6 +302,17 @@ check "jenjang tetap SD" "SD" "$(q <<< 'SELECT value FROM app_settings WHERE `ke
 post "dosen ubah jenjang (ditolak)" "$DOS" "/settings/update_jenjang" 303 -d "jenjang=SMP"
 check "jenjang tidak berubah oleh dosen" "SD" "$(q <<< 'SELECT value FROM app_settings WHERE `key`="jenjang"')"
 post "reset jenjang SMP" "$ADM" "/settings/update_jenjang" 303 -d "jenjang=SMP"
+
+echo "== Bulk delete =="
+post "create jurusan bulk 1" "$ADM" "/jurusan/create" 303 -d 'nama_jurusan=Smoke Bulk A'
+post "create jurusan bulk 2" "$ADM" "/jurusan/create" 303 -d 'nama_jurusan=Smoke Bulk B'
+B1=$(q <<< "SELECT id_jurusan FROM jurusan WHERE nama_jurusan='Smoke Bulk A'")
+B2=$(q <<< "SELECT id_jurusan FROM jurusan WHERE nama_jurusan='Smoke Bulk B'")
+get "jurusan (toolbar bulk)" "$ADM" "/jurusan" 200
+check "toolbar bulk tampil" "1" "$(grep -c 'Hapus Terpilih' "$BODY")"
+post "bulk delete jurusan" "$ADM" "/jurusan/bulk_delete" 303 -d "ids[]=$B1&ids[]=$B2"
+check "bulk delete jurusan" "0" "$(q <<< "SELECT COUNT(*) FROM jurusan WHERE id_jurusan IN ($B1,$B2)")"
+post "bulk delete tanpa pilihan" "$ADM" "/jurusan/bulk_delete" 303 -d ''
 
 echo "== Hapus data uji =="
 get "delete soal"           "$ADM" "/soal/delete/$SOAL" 302

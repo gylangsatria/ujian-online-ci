@@ -30,6 +30,9 @@
             <a href="<?= base_url('dashboard') ?>" class="sidebar-link <?= ($active_menu ?? 'dashboard') === 'dashboard' ? 'active' : '' ?>">
                 <i class="fas fa-tachometer-alt w-5 text-center"></i> Dashboard
             </a>
+            <a href="<?= base_url('bantuan') ?>" class="sidebar-link <?= ($active_menu ?? '') === 'bantuan' ? 'active' : '' ?>">
+                <i class="fas fa-question-circle w-5 text-center"></i> Bantuan
+            </a>
 
             <?php if (($group_name ?? session()->get('group_name')) === 'admin'): ?>
             <div class="text-xs text-gray-500 uppercase tracking-wider px-4 pt-4 pb-1">Master</div>
@@ -94,7 +97,7 @@
         </main>
 
         <footer class="border-t border-gray-200 bg-white px-4 lg:px-6 py-3 text-center text-xs text-gray-500">
-            Ujian Online v0.8
+            Ujian Online v0.9
         </footer>
     </div>
 
@@ -108,6 +111,36 @@
             if (window.innerWidth < 1024 && !sidebar.contains(e.target) && !toggle.contains(e.target) && !sidebar.classList.contains('-translate-x-full')) {
                 sidebar.classList.add('-translate-x-full');
             }
+        });
+
+        document.querySelectorAll('[data-bulk-form]').forEach(function(form) {
+            const all = form.querySelector('[data-bulk-all]');
+            const items = Array.from(form.querySelectorAll('[data-bulk-item]')).filter(function(i) { return !i.disabled; });
+            const submit = form.querySelector('[data-bulk-submit]');
+            if (!items.length) return;
+
+            const sync = function() {
+                const selected = items.filter(function(i) { return i.checked; }).length;
+                if (submit) submit.disabled = selected === 0;
+                if (all) {
+                    all.checked = selected > 0 && selected === items.length;
+                    all.indeterminate = selected > 0 && selected < items.length;
+                }
+            };
+
+            if (all) {
+                all.addEventListener('change', function() {
+                    items.forEach(function(i) { i.checked = all.checked; });
+                    sync();
+                });
+            }
+            items.forEach(function(i) { i.addEventListener('change', sync); });
+            form.addEventListener('submit', function(e) {
+                if (!confirm('Hapus ' + items.filter(function(i) { return i.checked; }).length + ' data terpilih?')) {
+                    e.preventDefault();
+                }
+            });
+            sync();
         });
     </script>
 </body>

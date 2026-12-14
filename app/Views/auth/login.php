@@ -13,7 +13,19 @@
 
             <?php if (session()->getFlashdata('error')): ?>
                 <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-                    <?= session()->getFlashdata('error') ?>
+                    <?= esc(session()->getFlashdata('error')) ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (service('request')->getGet('restored') === '1'): ?>
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                    Restore selesai. Silakan login kembali.
+                </div>
+            <?php endif; ?>
+
+            <?php if (session()->getFlashdata('message')): ?>
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                    <?= esc(session()->getFlashdata('message')) ?>
                 </div>
             <?php endif; ?>
 

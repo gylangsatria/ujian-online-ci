@@ -1,0 +1,12 @@
+# Overlay Cloudflare Tunnel: sambungkan web ke network cloudflared.
+# Pakai: docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d
+# Cek nama network: docker network ls | grep cloudflared
+services:
+  web:
+    networks:
+      - ci4-network
+      - cloudflare-tunnel-vps
+
+networks:
+  cloudflare-tunnel-vps:
+    external: true

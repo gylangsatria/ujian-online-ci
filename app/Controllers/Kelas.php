@@ -72,4 +72,10 @@ class Kelas extends BaseController
         $model = model('App\Models\KelasModel');
         return $this->hapus(static fn () => $model->delete($id), '/kelas', 'Kelas');
     }
+
+    public function bulk_delete()
+    {
+        $model = model('App\Models\KelasModel');
+        return $this->bulkHapus(static fn ($id) => $model->delete($id), '/kelas', 'Kelas');
+    }
 }

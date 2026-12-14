@@ -66,4 +66,10 @@ class Jurusan extends BaseController
         $model = model('App\Models\JurusanModel');
         return $this->hapus(static fn () => $model->delete($id), '/jurusan', 'Jurusan');
     }
+
+    public function bulk_delete()
+    {
+        $model = model('App\Models\JurusanModel');
+        return $this->bulkHapus(static fn ($id) => $model->delete($id), '/jurusan', 'Jurusan');
+    }
 }

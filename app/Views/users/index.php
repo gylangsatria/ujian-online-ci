@@ -19,10 +19,18 @@
         </div>
     <?php endif; ?>
 
+    <?php if (session()->getFlashdata('success')) : ?>
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
+            <span class="block sm:inline"><?= session()->getFlashdata('success') ?></span>
+        </div>
+    <?php endif; ?>
+
+    <?= view('partials/bulk_form_open', ['action' => 'users/bulk_delete']) ?>
     <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-gray-200" id="users-table">
             <thead class="bg-gray-50">
                 <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"><input type="checkbox" data-bulk-all class="rounded border-gray-300"></th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No.</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">First Name</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Name</th>
@@ -36,6 +44,7 @@
             <tbody class="bg-white divide-y divide-gray-200">
                 <?php $i = 1; foreach ($users as $u) : ?>
                     <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm"><input type="checkbox" name="ids[]" value="<?= $u->id ?>" data-bulk-item class="rounded border-gray-300" <?= $u->id == $user->id ? 'disabled' : '' ?>></td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><?= $i++ ?></td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><?= $u->first_name ?></td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><?= $u->last_name ?></td>
@@ -69,11 +78,12 @@
             </tbody>
         </table>
     </div>
+    </form>
 </div>
 
 <script>
     $(document).ready(function() {
-        $('#users-table').DataTable();
+        $('#users-table').DataTable({ columnDefs: [{ orderable: false, targets: 0 }], order: [] });
     });
 </script>
 <?= $this->endSection() ?>

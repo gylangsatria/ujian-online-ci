@@ -227,4 +227,10 @@ class Dosen extends BaseController
         $model = model('App\Models\DosenModel');
         return $this->hapus(static fn () => $model->delete($id), '/dosen', 'Dosen');
     }
+
+    public function bulk_delete()
+    {
+        $model = model('App\Models\DosenModel');
+        return $this->bulkHapus(static fn ($id) => $model->delete($id), '/dosen', 'Dosen');
+    }
 }

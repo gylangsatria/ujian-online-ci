@@ -108,16 +108,30 @@ class Soal extends BaseController
 
     public function delete($id)
     {
+        if (!$this->hapusSoal((int) $id)) {
+            return redirect()->to('/soal')->with('error', 'Soal tidak ditemukan atau tidak punya akses.');
+        }
+
+        return redirect()->to('/soal')->with('success', 'Soal berhasil dihapus.');
+    }
+
+    public function bulk_delete()
+    {
+        return $this->bulkHapus(fn ($id) => $this->hapusSoal($id), '/soal', 'Soal');
+    }
+
+    private function hapusSoal(int $id): bool
+    {
         $model = model('App\Models\SoalModel');
         $soal  = $model->find($id);
 
         if (!$soal) {
-            return redirect()->to('/soal')->with('error', 'Soal tidak ditemukan.');
+            return false;
         }
 
         // Dosen hanya bisa hapus soal sendiri
         if ($this->auth->isDosen() && $soal->dosen_id != session()->get('dosen_id')) {
-            return redirect()->to('/soal')->with('error', 'Tidak punya akses.');
+            return false;
         }
 
         // Hapus file terkait
@@ -129,9 +143,7 @@ class Soal extends BaseController
             }
         }
 
-        $model->delete($id);
-        session()->setFlashdata('success', 'Soal berhasil dihapus.');
-        return redirect()->to('/soal');
+        return (bool) $model->delete($id);
     }
 
     public function import()
