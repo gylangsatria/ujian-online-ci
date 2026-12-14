@@ -168,7 +168,6 @@ class Ujian extends BaseController
             return redirect()->to('ujian')->with('error', 'Tidak punya akses ke jadwal dosen lain.');
         }
 
-        $this->ujianModel->delete($id);
-        return redirect()->to('ujian')->with('success', 'Data berhasil dihapus');
+        return $this->hapus(fn () => $this->ujianModel->delete($id), '/ujian', 'Ujian');
     }
 }

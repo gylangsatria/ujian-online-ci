@@ -70,8 +70,6 @@ class Kelas extends BaseController
     public function delete($id)
     {
         $model = model('App\Models\KelasModel');
-        $model->delete($id);
-        session()->setFlashdata('success', 'Kelas berhasil dihapus.');
-        return redirect()->to('/kelas');
+        return $this->hapus(static fn () => $model->delete($id), '/kelas', 'Kelas');
     }
 }

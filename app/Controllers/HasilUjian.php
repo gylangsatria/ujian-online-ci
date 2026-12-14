@@ -31,9 +31,10 @@ class HasilUjian extends BaseController
         } elseif ($this->auth->isDosen()) {
             $dosen_id = session()->get('dosen_id');
             $hasil = $this->hasilUjianModel
-                ->select('h_ujian.*, m_ujian.nama_ujian, m_ujian.jumlah_soal, mahasiswa.nama, mahasiswa.nim')
+                ->select('h_ujian.*, m_ujian.nama_ujian, m_ujian.jumlah_soal, mahasiswa.nama as nama_mahasiswa, mahasiswa.nim, matkul.nama_matkul')
                 ->join('m_ujian', 'm_ujian.id_ujian = h_ujian.ujian_id')
                 ->join('mahasiswa', 'mahasiswa.id_mahasiswa = h_ujian.mahasiswa_id')
+                ->join('matkul', 'matkul.id_matkul = m_ujian.matkul_id')
                 ->where('m_ujian.dosen_id', $dosen_id)
                 ->findAll();
         } else {

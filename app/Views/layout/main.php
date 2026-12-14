@@ -84,8 +84,18 @@
 
         <!-- Page content -->
         <main class="flex-1 p-4 lg:p-6">
+            <?php if (session()->get('must_change_password') && uri_string() !== 'settings'): ?>
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3 bg-amber-50 border border-amber-300 text-amber-800 px-4 py-3 rounded-lg text-sm">
+                <span><i class="fas fa-key mr-2"></i>Anda masih memakai password default. Ganti sekarang agar akun tidak mudah diakses orang lain.</span>
+                <a href="<?= base_url('settings') ?>" class="font-semibold underline whitespace-nowrap">Ganti password</a>
+            </div>
+            <?php endif; ?>
             <?= $this->renderSection('content') ?>
         </main>
+
+        <footer class="border-t border-gray-200 bg-white px-4 lg:px-6 py-3 text-center text-xs text-gray-500">
+            Ujian Online v0.8
+        </footer>
     </div>
 
     <script>

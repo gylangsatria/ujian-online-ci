@@ -4,6 +4,14 @@
 <div class="mb-6"><h1 class="text-2xl font-bold text-gray-800"><?= esc($title) ?></h1></div>
 
 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 max-w-lg">
+    <?php if (session()->getFlashdata('error')): ?>
+    <div class="mb-4 p-3 bg-red-100 border border-red-300 text-red-800 rounded-lg text-sm"><?= esc(session()->getFlashdata('error')) ?></div>
+    <?php endif; ?>
+    <?php if ($errors = session()->getFlashdata('errors')): ?>
+    <div class="mb-4 p-3 bg-red-100 border border-red-300 text-red-800 rounded-lg text-sm">
+        <?php foreach ($errors as $err): ?><div><?= esc($err) ?></div><?php endforeach; ?>
+    </div>
+    <?php endif; ?>
     <form action="<?= base_url($action) ?>" method="post">
         <div class="mb-4">
             <label class="block text-sm font-medium text-gray-700 mb-1">NIM</label>

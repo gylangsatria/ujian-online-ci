@@ -64,8 +64,6 @@ class Matkul extends BaseController
     public function delete($id)
     {
         $model = model('App\Models\MatkulModel');
-        $model->delete($id);
-        session()->setFlashdata('success', 'Matkul berhasil dihapus.');
-        return redirect()->to('/matkul');
+        return $this->hapus(static fn () => $model->delete($id), '/matkul', 'Matkul');
     }
 }

@@ -24,5 +24,9 @@ RUN mkdir -p /var/www/html/writable/cache /var/www/html/writable/logs /var/www/h
     && chown -R www-data:www-data /var/www/html \
     && chmod -R 777 /var/www/html/writable
 
+COPY docker/php/entrypoint.sh /usr/local/bin/docker-entrypoint
+RUN chmod +x /usr/local/bin/docker-entrypoint
+
 EXPOSE 9000
+ENTRYPOINT ["docker-entrypoint"]
 CMD ["php-fpm"]

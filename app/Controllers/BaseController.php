@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use CodeIgniter\Controller;
+use CodeIgniter\Database\Exceptions\DatabaseException;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
@@ -21,6 +22,7 @@ use Psr\Log\LoggerInterface;
 abstract class BaseController extends Controller
 {
     protected $auth;
+    protected $db;
 
     /**
      * @return void
@@ -30,6 +32,22 @@ abstract class BaseController extends Controller
         parent::initController($request, $response, $logger);
 
         $this->auth = service('auth');
+        $this->db   = db_connect();
         helper(['my_helper', 'form', 'url']);
+    }
+
+    /**
+     * Hapus data; kalau terhalang foreign key, kembali dengan pesan error
+     * alih-alih 500.
+     */
+    protected function hapus(callable $hapus, string $redirect, string $label)
+    {
+        try {
+            $hapus();
+        } catch (DatabaseException) {
+            return redirect()->to($redirect)->with('error', $label . ' tidak bisa dihapus karena masih dipakai data lain.');
+        }
+
+        return redirect()->to($redirect)->with('success', $label . ' berhasil dihapus.');
     }
 }

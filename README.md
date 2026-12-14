@@ -82,10 +82,62 @@ Lihat [roadmap.md](roadmap.md) untuk detail tahapan migrasi.
 Login via **username** (NIP/NIM) — password ada di seed data.
 | Role | Username | Password |
 |---|---|---|
-| Admin | Administrator | admin |
+| Admin | Administrator | password |
 | Dosen | 12345678 | password |
 | Dosen | 01234567 | password |
 | Mahasiswa | 12183018 | password |
+
+Dosen dan mahasiswa yang ditambahkan lewat menu **Dosen**/**Mahasiswa** otomatis mendapat akun login (username = NIP/NIM, password awal acak yang ditampilkan sekali setelah disimpan). Admin dapat menonaktifkan akun atau mereset password lewat menu **Users**.
+
+## Bulk Import
+
+Menu **Dosen** dan **Mahasiswa** menyediakan tombol **Import CSV** dengan template yang bisa diunduh.
+
+Format, satu baris per akun:
+
+```
+# mahasiswa
+nim,nama,email,jenis_kelamin,kelas_id,password
+12183020,Budi Santoso,budi@example.com,L,1,GantiSaya123
+
+# dosen
+nip,nama_dosen,email,matkul_id,password
+12345679,Dosen Baru,dosen@example.com,1,GantiSaya123
+```
+
+`kelas_id` dan `matkul_id` mengacu ke menu Kelas/Matkul. Baris yang gagal validasi dilewati dan dilaporkan; baris valid tetap masuk. Akun hasil import ditandai wajib ganti password.
+
+Database yang dibuat sebelum fitur ini perlu satu kolom tambahan:
+
+```sql
+ALTER TABLE users ADD COLUMN must_change_password TINYINT(1) NOT NULL DEFAULT 0 AFTER active;
+```
+
+## Ganti Password
+
+Akun dengan password default (seed dan akun baru) melihat banner di atas konten setelah login, dengan tautan ke halaman Settings. Password dianggap bukan default setelah diganti lewat Settings — halaman itu sekarang bisa diakses semua role.
+
+## Data Dummy SMP
+
+`SmpSeeder` mengosongkan semua data kecuali akun Administrator, lalu mengisi data contoh sekolah menengah pertama:
+
+- 1 jurusan "Reguler", 10 mata pelajaran, 6 kelas (VII A s.d. IX B)
+- 10 guru + 18 siswa (3 per kelas), akun login otomatis (username = NIP/NIM)
+- 15 soal (Matematika, IPA, Bahasa Indonesia), 3 ujian, 5 hasil ujian
+
+```bash
+docker exec ci4-app php spark db:seed SmpSeeder
+```
+
+Password semua akun: `password`. Contoh login: guru `1980010101`, siswa `2024001`. Semua akun ditandai wajib ganti password.
+
+## Testing
+
+Smoke test end-to-end (butuh stack docker jalan):
+
+```bash
+bash tests/smoke.sh
+```
 
 ## License
 

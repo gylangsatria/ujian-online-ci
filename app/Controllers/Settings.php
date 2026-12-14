@@ -6,10 +6,6 @@ class Settings extends BaseController
 {
     public function index()
     {
-        if (!$this->auth->isAdmin()) {
-            return redirect()->to('dashboard');
-        }
-
         $data = [
             'title' => 'Settings',
             'user'  => $this->auth->user(),
@@ -39,8 +35,10 @@ class Settings extends BaseController
         }
 
         $this->db->table('users')->where('id', $id)->update([
-            'password' => password_hash($this->request->getPost('new_password'), PASSWORD_BCRYPT)
+            'password'             => password_hash($this->request->getPost('new_password'), PASSWORD_BCRYPT),
+            'must_change_password' => 0,
         ]);
+        session()->set('must_change_password', false);
 
         return redirect()->to('settings')->with('message', 'Password updated successfully');
     }

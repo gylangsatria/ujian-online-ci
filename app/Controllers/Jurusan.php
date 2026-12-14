@@ -64,8 +64,6 @@ class Jurusan extends BaseController
     public function delete($id)
     {
         $model = model('App\Models\JurusanModel');
-        $model->delete($id);
-        session()->setFlashdata('success', 'Jurusan berhasil dihapus.');
-        return redirect()->to('/jurusan');
+        return $this->hapus(static fn () => $model->delete($id), '/jurusan', 'Jurusan');
     }
 }

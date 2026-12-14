@@ -46,6 +46,7 @@ class Auth
             'group_id'      => $group->group_id ?? 0,
             'group_name'    => $group->name ?? '',
             'is_logged_in'  => true,
+            'must_change_password' => ! empty($user->must_change_password),
         ];
 
         // Store role-specific ID

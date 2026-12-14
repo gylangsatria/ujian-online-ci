@@ -35,6 +35,8 @@ $routes->group('', ['filter' => 'auth:admin'], static function ($routes) {
 
     // Dosen
     $routes->get('dosen', 'Dosen::index');
+    $routes->match(['get', 'post'], 'dosen/import', 'Dosen::import');
+    $routes->get('dosen/template', 'Dosen::template');
     $routes->match(['get', 'post'], 'dosen/create', 'Dosen::create');
     $routes->match(['get', 'post'], 'dosen/update/(:num)', 'Dosen::update/$1');
     $routes->get('dosen/delete/(:num)', 'Dosen::delete/$1');
@@ -47,6 +49,8 @@ $routes->group('', ['filter' => 'auth:admin'], static function ($routes) {
 
     // Mahasiswa
     $routes->get('mahasiswa', 'Mahasiswa::index');
+    $routes->match(['get', 'post'], 'mahasiswa/import', 'Mahasiswa::import');
+    $routes->get('mahasiswa/template', 'Mahasiswa::template');
     $routes->match(['get', 'post'], 'mahasiswa/create', 'Mahasiswa::create');
     $routes->match(['get', 'post'], 'mahasiswa/update/(:num)', 'Mahasiswa::update/$1');
     $routes->get('mahasiswa/delete/(:num)', 'Mahasiswa::delete/$1');
@@ -89,7 +93,10 @@ $routes->group('', ['filter' => 'auth:admin,dosen'], static function ($routes) {
     $routes->get('ujian/token/(:num)', 'Ujian::token/$1');
     $routes->get('ujian/delete/(:num)', 'Ujian::delete/$1');
 
-    // Hasil Ujian
+});
+
+// Hasil ujian: semua role login; isi data difilter di controller
+$routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('hasilujian', 'HasilUjian::index');
     $routes->get('hasilujian/detail/(:num)', 'HasilUjian::detail/$1');
     $routes->get('hasilujian/cetak/(:num)', 'HasilUjian::cetak/$1');

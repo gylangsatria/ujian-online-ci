@@ -1,12 +1,16 @@
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
+<?= $this->include('partials/flash_error') ?>
 <div class="flex justify-between items-center mb-6">
     <div>
         <h1 class="text-2xl font-bold text-gray-800">Mahasiswa</h1>
         <p class="text-gray-600 mt-1">Kelola data mahasiswa</p>
     </div>
-    <a href="<?= base_url('mahasiswa/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"><i class="fas fa-plus mr-1"></i> Tambah Mahasiswa</a>
+    <div class="flex gap-2">
+        <a href="<?= base_url('mahasiswa/import') ?>" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm hover:bg-gray-200"><i class="fas fa-file-csv mr-1"></i> Import CSV</a>
+        <a href="<?= base_url('mahasiswa/create') ?>" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"><i class="fas fa-plus mr-1"></i> Tambah Mahasiswa</a>
+    </div>
 </div>
 
 <?php if (session()->getFlashdata('success')): ?>
