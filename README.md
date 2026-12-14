@@ -165,6 +165,19 @@ Contoh pemetaan: siswa → `Siswa`/`Mahasiswa`, guru → `Guru`/`Dosen`, mapel �
 - Jika `cloudflared` me-resolve nama container, satukan network-nya dengan `docker network connect <network-cloudflared> ci4-web` (atau deklarasikan external network di compose) dan arahkan service ke `http://ci4-web:80`.
 - Jika memakai reverse proxy di host (nginx/caddy), cukup proxy `ujian.domain` ke `http://127.0.0.1:${WEB_PORT}`; Ghost tetap di port internalnya.
 
+## Kebutuhan memori
+
+Server minimal 2 GB RAM **plus swap**. Di VM kecil, MySQL 8 bisa dibunuh OOM killer saat Ghost/MySQL lain berjalan bersamaan (`dmesg` menampilkan `Killed process ... mysqld`). Container MySQL di compose ini dibatasi `innodb-buffer-pool-size=64M`, `performance-schema=OFF`, `max-connections=50`; batasi juga MySQL lain (mis. Ghost) dengan cara yang sama.
+
+```bash
+# swap 2 GB (sekali saja)
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
+sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+`docker stats` untuk melihat pemakai RAM; matikan container yang tidak dipakai saat ujian.
+
 ## Testing
 
 Smoke test end-to-end (butuh stack docker jalan):
